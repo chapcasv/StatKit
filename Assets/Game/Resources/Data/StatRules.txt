@@ -1,17 +1,1 @@
-[
-  {
-    "id": 0,
-    "rules": [
-      { "statType": 22, "useCurve": false, "halfPoint": 0, "cap": 0 },
-      { "statType": 23, "useCurve": false, "halfPoint": 0, "cap": 0 },
-      { "statType": 24, "useCurve": false, "halfPoint": 0, "cap": 0 },
-      { "statType": 25, "useCurve": true, "halfPoint": 450, "cap": 0 }
-    ],
-    "languageItem": [],
-    "isTranslateName": false,
-    "isTranslateDescription": false,
-    "iconUrl": "",
-    "isAvailable": true
-  }
-]
-
+[{"id":0,"rules":[{"statType":0,"max":0},{"statType":1,"max":0},{"statType":2,"max":0},{"statType":3,"max":0},{"statType":4,"max":0}],"languageItem":[{"Name":"StatRules 0","Description":""}],"isTranslateName":false,"isTranslateDescription":false,"iconUrl":"","isAvailable":true}]

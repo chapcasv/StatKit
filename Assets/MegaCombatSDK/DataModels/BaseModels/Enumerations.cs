@@ -9,42 +9,14 @@ namespace MCP.DataModels.BaseModels
     public enum PopupId { PopupWin, PopupLose, PopupSetting, PopupEquipment, PopupPlayerInfo, PopupGacha, PopupNotEnoughMoney, PopupError, PopupWatchAds, PopupMatchResult }
 
     //WARNING !!! Add new stat need to change total number in Card class 
-    // GENESIS: 22 Stats (0-21)
     public enum StatType
     {
-        // === RESOURCE STATS ===
-        MaxPopulation = 0,           // Planet Stat, Building Stat
-        PopulationGrowthRate = 1,    // Building Stat, Planet Stat
-        MaxEnergy = 2,               // Planet Stat, Building Stat
-        EnergyGenerationRate = 3,    // Building Stat
-        MaxGold = 4,                 // Planet Stat
-        GoldGenerationRate = 5,      // Building Stat (Mine chỉ tạo Gold)
-        
-        // === TECHNOLOGY STATS ===
-        TelescopeRange = 6,          // Building Stat (Observatory), Planet Stat
-        TravelRange = 7,             // Technology Stat, Planet Stat
-        TravelSpeed = 8,             // Technology Stat, Fleet Stat
-        WarpUnlocked = 9,            // Technology Stat (boolean via value)
-        ManagementCapacity = 10,     // Technology Stat, Planet Stat
-        
-        // === INVENTION & RESEARCH STATS ===
-        InventionChance = 11,        // Building Stat (Lab), Planet Stat
-        GeniusSpawnChance = 12,      // Building Stat (Academy), Planet Stat
-        InventionPreservation = 13,  // Building Stat (Archive), Planet Stat
-        
-        // === COMBAT STATS (Lite) ===
-        FleetPower = 14,             // Fleet Stat, Building Stat (Shipyard)
-        DefenseRating = 15,          // Building Stat (Defense Grid), Planet Stat
-        AttackEfficiency = 16,       // Building Stat (Command Center), Planet Stat
-        PopulationProtection = 17,   // Building Stat (Defense Grid), Planet Stat
-        
-        // === BUILDING STATS ===
-        BuildingSlotCapacity = 18,   // Planet Stat
-        BuildingUpkeepReduction = 19, // Technology Stat, Planet Stat
-        
-        // === ENVIRONMENTAL ===
-        EventResistance = 20,        // Technology Stat, Planet Stat
-        Instability = 21,            // Planet Stat (negative stat)
+        None = 0,   
+        // === UI COMBAT STATS (v1) ===
+        Health = 1,                 // UI Stat: Health (int)
+        Speed = 2,                    // UI Stat: Agility (int)
+        NormalAttack = 3,          // UI Stat: Normal Attack (int)
+        CritChance = 4,            // UI Stat: Crit Chance points (int) - converted to rate via StatRules
     }
 
     public enum CurrencyType
@@ -162,33 +134,6 @@ namespace MCP.DataModels.BaseModels
         GetCurrencies
     }
     
-    // GENESIS: Planet & Genius enums
-    public enum PlanetState
-    {
-        Active = 0,        // Planet đang active
-        UnderAttack = 1,   // Đang bị tấn công
-        Destroyed = 2,     // Đã bị phá hủy
-        Inactive = 3       // Không active (có thể recover?)
-    }
-
-    // GENESIS: Planet Type - determines what actions are allowed
-    public enum PlanetType
-    {
-        Main = 0,          // Planet chính (home planet) - không collect được, có thể build
-        Colony = 1,        // Planet thuộc địa - có thể collect, không build được
-        Monster = 2,       // Planet quái vật - có thể tấn công/cướp, không capture hay collect
-        NPC = 3,           // Planet của NPC - tương tự Monster (có thể tấn công/cướp, không capture hay collect)
-        Neutral = 4        // Planet trung lập - có thể claim, collect, build
-    }
-
-    public enum GeniusTrait
-    {
-        Neutral = 0,       // Neutral trait
-        Science = 1,       // Tăng invention chance
-        Military = 2,      // Tăng fleet power
-        Economic = 3,      // Tăng resource generation
-        Environmental = 4  // Giảm event damage
-    }
 }
 
 public enum Direction { R, L }

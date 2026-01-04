@@ -108,7 +108,7 @@ namespace MCP.DataModels.BaseModels
     [System.Serializable]
     public class Stat
     {
-        public StatType statType = StatType.MaxPopulation; // GENESIS: Changed from MaxUnit
+        public StatType statType = StatType.None;
         public float value = 0;
         public float minValue = 0;
         public float maxValue = 0;
@@ -145,7 +145,7 @@ namespace MCP.DataModels.BaseModels
     [System.Serializable]
     public class StatValue
     {
-        public StatType statType = StatType.MaxPopulation; // GENESIS: Changed from MaxUnit
+        public StatType statType = StatType.None;
         public float value = 0;
         public StatDataType statDataType = StatDataType.Normal;
 
@@ -193,16 +193,6 @@ namespace MCP.DataModels.BaseModels
                 level = 0;
 
             return value * MathF.Pow(1.1f, level);
-        }
-
-        public bool IsBuildingStat()
-        {
-            // GENESIS: Most stats can be building stats
-            // Only exclude specific player-only stats
-            if (statType == StatType.BuildingSlotCapacity ||
-                statType == StatType.ManagementCapacity)
-                return false;
-            return true;
         }
 
         public bool IsGeneralStat()
@@ -342,17 +332,6 @@ namespace MCP.DataModels.BaseModels
                     }
                 }
             }
-        }
-
-
-        public bool IsBuildingStat(StatType statType)
-        {
-            // GENESIS: Most stats can be building stats
-            // Only exclude specific player-only stats
-            if (statType == StatType.BuildingSlotCapacity ||
-                statType == StatType.ManagementCapacity)
-                return false;
-            return true;
         }
 
         public bool IsGeneralStat(StatType statType)
